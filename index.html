@@ -104,11 +104,6 @@
     flex-wrap: wrap;
   }
 
-  .apikey-banner.saved {
-    border-color: rgba(34,197,94,0.3);
-    background: rgba(34,197,94,0.05);
-  }
-
   .apikey-label {
     font-size: 12px;
     font-weight: 600;
@@ -140,39 +135,6 @@
   input[type="password"]:focus, input[type="text"]:focus { border-color: var(--blue); }
   input[type="password"]::placeholder, input[type="text"]::placeholder { color: var(--muted); }
 
-  .btn-save-key {
-    background: var(--blue-dim);
-    border: 1px solid var(--blue);
-    color: var(--accent);
-    font-family: 'Syne', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 9px 18px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s;
-    white-space: nowrap;
-  }
-  .btn-save-key:hover { background: var(--blue); color: white; }
-
-  .apikey-status {
-    font-size: 12px;
-    color: var(--green);
-    display: none;
-  }
-  .apikey-banner.saved .apikey-status { display: block; }
-
-  .btn-clear-key {
-    background: transparent;
-    border: none;
-    color: var(--muted);
-    font-size: 12px;
-    cursor: pointer;
-    text-decoration: underline;
-    display: none;
-    padding: 0;
-  }
-  .apikey-banner.saved .btn-clear-key { display: block; }
 
   /* Steps */
   .steps {
@@ -460,9 +422,6 @@
     <div class="apikey-input-wrap">
       <input type="password" id="apikeyInput" placeholder="sk-ant-..." autocomplete="off" />
     </div>
-    <button class="btn-save-key" onclick="saveApiKey()">Зберегти</button>
-    <span class="apikey-status">✅ Ключ збережено</span>
-    <button class="btn-clear-key" onclick="clearApiKey()">Видалити</button>
   </div>
 
   <div class="steps">
@@ -516,40 +475,10 @@
 let pptxBlob = null;
 let pptxFileName = 'performance_audit.pptx';
 
-// ── API Key management ──────────────────────────────────────────────
-const KEY_STORAGE = 'anthropic_api_key';
-
-function loadApiKey() {
-  const key = localStorage.getItem(KEY_STORAGE) || '';
-  if (key) {
-    document.getElementById('apikeyInput').value = key;
-    document.getElementById('apikeyBanner').classList.add('saved');
-  }
-}
-
-function saveApiKey() {
-  const key = document.getElementById('apikeyInput').value.trim();
-  if (!key.startsWith('sk-')) {
-    alert('Невірний формат ключа. Він має починатись з "sk-"');
-    return;
-  }
-  localStorage.setItem(KEY_STORAGE, key);
-  document.getElementById('apikeyBanner').classList.add('saved');
-}
-
-function clearApiKey() {
-  localStorage.removeItem(KEY_STORAGE);
-  document.getElementById('apikeyInput').value = '';
-  document.getElementById('apikeyBanner').classList.remove('saved');
-}
-
+// ── API Key ─────────────────────────────────────────────────────────
 function getApiKey() {
-  return document.getElementById('apikeyInput').value.trim()
-      || localStorage.getItem(KEY_STORAGE)
-      || '';
+  return document.getElementById('apikeyInput').value.trim();
 }
-
-loadApiKey();
 
 // ── Steps ───────────────────────────────────────────────────────────
 function setStep(n) {
